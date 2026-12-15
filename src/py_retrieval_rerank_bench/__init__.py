@@ -11,7 +11,7 @@ import re
 import time
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
-from typing import Protocol
+from typing import Any, Protocol
 
 import numpy as np
 
@@ -52,7 +52,7 @@ def _tokens(text: str) -> list[str]:
 class Embedder(Protocol):
     """Maps texts to row vectors."""
 
-    def embed(self, texts: Sequence[str]) -> np.ndarray: ...
+    def embed(self, texts: Sequence[str]) -> np.ndarray[Any, np.dtype[np.float64]]: ...
 
 
 class Reranker(Protocol):
@@ -70,7 +70,7 @@ class HashingEmbedder:
         self.dim = dim
         self.seed = seed
 
-    def embed(self, texts: Sequence[str]) -> np.ndarray:
+    def embed(self, texts: Sequence[str]) -> np.ndarray[Any, np.dtype[np.float64]]:
         out = np.zeros((len(texts), self.dim), dtype=np.float64)
         for i, t in enumerate(texts):
             for tok in _tokens(t):
@@ -150,7 +150,7 @@ class RecordedEmbedder:
     def __init__(self, recorded: dict[str, list[float]]) -> None:
         self.recorded = recorded
 
-    def embed(self, texts: Sequence[str]) -> np.ndarray:
+    def embed(self, texts: Sequence[str]) -> np.ndarray[Any, np.dtype[np.float64]]:
         try:
             return np.array([self.recorded[t] for t in texts], dtype=np.float64)
         except KeyError as exc:
@@ -176,7 +176,7 @@ class ProviderEmbedder:
     def __init__(self, fn: Callable[[Sequence[str]], list[list[float]]]) -> None:
         self.fn = fn
 
-    def embed(self, texts: Sequence[str]) -> np.ndarray:
+    def embed(self, texts: Sequence[str]) -> np.ndarray[Any, np.dtype[np.float64]]:
         return np.array(self.fn(texts), dtype=np.float64)
 
 
