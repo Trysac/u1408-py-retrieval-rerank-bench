@@ -9,4 +9,5 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Add retrieval benchmark with hashing embedder, BM25 reranker, recall@k and nDCG@k metrics, and a Markdown report.
 - Initial project structure from the factory utility template.
