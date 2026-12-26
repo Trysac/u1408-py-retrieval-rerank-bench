@@ -21,6 +21,9 @@ dependencies = [
     "numpy>=1.26,<3",
 ]
 
+[project.scripts]
+retrieval-bench = "py_retrieval_rerank_bench:main"
+
 [project.urls]
 Homepage = "https://github.com/Trysac/u1408-py-retrieval-rerank-bench"
 Source = "https://github.com/Trysac/u1408-py-retrieval-rerank-bench"
